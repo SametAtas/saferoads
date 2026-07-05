@@ -1,0 +1,28 @@
+# Raw challenge data and any generated artifacts never enter git by default.
+# Only the explicitly redacted, public files below are allowed back in.
+data/*
+!data/bangkok-vru-risk.public.json
+
+outputs/*
+!outputs/priority-risk-map.html
+!outputs/bangkok-risk-map.png
+
+cache/
+.env
+.env.*
+
+# API keys / secrets - never commit
+*.key
+*google_maps_key*
+*api*key*.txt
+secrets.*
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+*.egg-info/
+.DS_Store
+Thumbs.db
