@@ -154,6 +154,9 @@ def test_build_priority_map_html_content() -> None:
     html = m.get_root().render()
     assert "#d7191c" in html  # arch_speed_discrepancy is "high" band
     assert "arch_school_zone" in html
+    assert "https://tile.openstreetmap.org/{z}/{x}/{y}.png" in html
+    assert "OpenStreetMap" in html
+    assert "cartocdn.com" not in html
 
 
 def test_build_priority_map_raises_on_missing_geometry() -> None:

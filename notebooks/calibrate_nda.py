@@ -112,7 +112,7 @@ def render_priority(country: str, s: pd.DataFrame, geom: dict, cut_high: float) 
                       "geometry": {"type": "LineString", "coordinates": coords}})
     pts = [c for f in feats for c in f["geometry"]["coordinates"]]
     m = folium.Map(location=[st.mean(p[1] for p in pts), st.mean(p[0] for p in pts)],
-                   zoom_start=7, tiles="cartodbpositron")
+                   zoom_start=7, tiles="OpenStreetMap")
     folium.GeoJson({"type": "FeatureCollection", "features": feats},
                    style_function=lambda x: {"color": x["properties"]["color"], "weight": 3, "opacity": 0.8},
                    tooltip=folium.GeoJsonTooltip(fields=["context", "posted", "safe", "score"])).add_to(m)
