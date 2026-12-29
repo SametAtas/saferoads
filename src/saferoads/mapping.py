@@ -215,7 +215,13 @@ def build_priority_map(
     all_points = [pt for pts in geometry.values() for pt in pts]
     center_lat = float(np.mean([pt[0] for pt in all_points]))
     center_lon = float(np.mean([pt[1] for pt in all_points]))
-    m = folium.Map(location=[center_lat, center_lon], zoom_start=zoom_start)
+    # OpenStreetMap standard tiles need no API key. CartoDB basemaps now
+    # return an "API KEY REQUIRED" image unless a key is supplied.
+    m = folium.Map(
+        location=[center_lat, center_lon],
+        zoom_start=zoom_start,
+        tiles="OpenStreetMap",
+    )
     m.get_root().html.add_child(folium.Element(_band_legend_html()))
     if title is not None:
         m.get_root().html.add_child(folium.Element(
